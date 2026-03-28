@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Construction | Fresh Finds, Best Prices</title>
+    <meta
+      name="description"
+      content="The Construction shop: Fresh Finds, Best Prices. Browse products, add items to cart, and place your order directly by email."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <img
+        class="hero__image"
+        src="https://i.ibb.co/JWwmpfvP/IMG-4778"
+        alt="The Construction hero"
+      />
+      <div class="hero__overlay"></div>
+
+      <nav class="top-nav container" aria-label="Primary navigation">
+        <a class="brand" href="#home">The Construction</a>
+        <a class="btn btn--small btn--ghost" href="#products">Browse Products</a>
+      </nav>
+
+      <div class="hero__content container">
+        <p class="hero__tag">Fresh Finds, Best Prices</p>
+        <h1>Your trusted local shop.</h1>
+        <p class="hero__text">
+          Fast ordering, quality products, and direct support. Add products to your cart and
+          place your order instantly.
+        </p>
+        <div class="hero__actions">
+          <a href="#products" class="btn btn--primary">Shop Now</a>
+          <button id="heroCartBtn" type="button" class="btn btn--outline">View Cart</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="products" class="section container">
+        <div class="section__heading">
+          <h2>Featured Products</h2>
+          <p>Swipe or scroll to discover products and add them to your cart.</p>
+        </div>
+
+        <div class="carousel" aria-label="Product carousel">
+          <article
+            class="product-card"
+            data-name="Construction Item 1"
+            data-price="299"
+            data-image="https://i.ibb.co/YF5Svmwd/IMG-4768"
+          >
+            <img src="https://i.ibb.co/YF5Svmwd/IMG-4768" alt="Construction Item 1" />
+            <div class="product-card__info">
+              <h3>Construction Item 1</h3>
+              <p>₹299</p>
+              <button class="btn btn--secondary add-to-cart" type="button">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Construction Item 2"
+            data-price="349"
+            data-image="https://i.ibb.co/m53sHvpK/IMG-4769"
+          >
+            <img src="https://i.ibb.co/m53sHvpK/IMG-4769" alt="Construction Item 2" />
+            <div class="product-card__info">
+              <h3>Construction Item 2</h3>
+              <p>₹349</p>
+              <button class="btn btn--secondary add-to-cart" type="button">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Construction Item 3"
+            data-price="399"
+            data-image="https://i.ibb.co/tTxk2HnR/IMG-4770"
+          >
+            <img src="https://i.ibb.co/tTxk2HnR/IMG-4770" alt="Construction Item 3" />
+            <div class="product-card__info">
+              <h3>Construction Item 3</h3>
+              <p>₹399</p>
+              <button class="btn btn--secondary add-to-cart" type="button">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Construction Item 4"
+            data-price="449"
+            data-image="https://i.ibb.co/7x80zTwK/IMG-4771"
+          >
+            <img src="https://i.ibb.co/7x80zTwK/IMG-4771" alt="Construction Item 4" />
+            <div class="product-card__info">
+              <h3>Construction Item 4</h3>
+              <p>₹449</p>
+              <button class="btn btn--secondary add-to-cart" type="button">Add to Cart</button>
+            </div>
+          </article>
+
+          <article
+            class="product-card"
+            data-name="Construction Item 5"
+            data-price="499"
+            data-image="https://i.ibb.co/1tYZrFZf/IMG-4772"
+          >
+            <img src="https://i.ibb.co/1tYZrFZf/IMG-4772" alt="Construction Item 5" />
+            <div class="product-card__info">
+              <h3>Construction Item 5</h3>
+              <p>₹499</p>
+              <button class="btn btn--secondary add-to-cart" type="button">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--light">
+        <div class="container contact-strip">
+          <h2>Need help before ordering?</h2>
+          <a
+            class="btn btn--whatsapp"
+            href="https://wa.me/9830486067"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/9830486067"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact on WhatsApp"
+    >
+      WhatsApp
+    </a>
+
+    <button class="cart-float" id="cartButton" aria-label="Open cart" type="button">
+      🛒 <span id="cartCount">0</span>
+    </button>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+      <div class="cart-drawer__header">
+        <h3>Your Cart</h3>
+        <button id="closeCart" type="button" aria-label="Close cart">✕</button>
+      </div>
+
+      <ul id="cartItems" class="cart-items"></ul>
+
+      <div class="cart-summary">
+        <p><span>Items</span><span id="cartItemCount">0</span></p>
+        <p><span>Total</span><strong>₹<span id="cartTotal">0</span></strong></p>
+      </div>
+
+      <form id="orderForm" class="order-form">
+        <h4>Place Your Order</h4>
+
+        <label for="customerName">Customer Name</label>
+        <input id="customerName" name="customerName" type="text" placeholder="Enter your full name" required />
+
+        <label for="customerPhone">Phone Number</label>
+        <input
+          id="customerPhone"
+          name="customerPhone"
+          type="tel"
+          placeholder="Enter your phone number"
+          inputmode="tel"
+          pattern="[0-9+\-\s]{7,15}"
+          required
+        />
+
+        <button id="sendOrderBtn" type="submit" class="btn btn--primary">Send Order</button>
+        <p class="small-note">
+          Order email target: <strong>theconstructiongmail.com</strong>.
+          <br />Update EmailJS keys in <code>script.js</code>.
+        </p>
+      </form>
+    </aside>
+
+    <div id="backdrop" class="backdrop" hidden></div>
+
+    <footer class="footer">
+      <div class="container footer__content">
+        <p><strong>The Construction</strong> · Fresh Finds, Best Prices</p>
+        <p>
+          Contact: <a href="mailto:theconstructiongmail.com">theconstructiongmail.com</a> ·
+          <a href="https://wa.me/9830486067" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
