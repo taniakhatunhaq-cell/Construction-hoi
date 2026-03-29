@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Construction</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url('https://i.ibb.co/JWwmpfvP/IMG-4778') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.hero button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: orange;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* PRODUCTS */
+.products {
+  padding: 30px;
+}
+
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+}
+
+.card {
+  min-width: 200px;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: black;
+  color: white;
+  border: none;
+}
+
+/* CART */
+.cart-icon {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: black;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.cart-count {
+  background: red;
+  padding: 3px 8px;
+  border-radius: 50%;
+  margin-left: 5px;
+}
+
+.cart-box {
+  position: fixed;
+  right: -100%;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  transition: 0.3s;
+  overflow-y: auto;
+}
+
+.cart-box.active {
+  right: 0;
+}
+
+/* FORM */
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+}
+
+.send-btn {
+  background: green;
+  color: white;
+  padding: 10px;
+  border: none;
+  width: 100%;
+}
+
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: green;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>The Construction</h1>
+    <p>Fresh Finds, Best Prices</p>
+    <button onclick="scrollToProducts()">Shop Now</button>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <h2>Products</h2>
+  <div class="carousel" id="productList"></div>
+</section>
+
+<!-- CART ICON -->
+<div class="cart-icon" onclick="toggleCart()">
+  🛒 <span class="cart-count" id="count">0</span>
+</div>
+
+<!-- CART BOX -->
+<div class="cart-box" id="cartBox">
+  <h2>Your Cart</h2>
+  <ul id="cartItems"></ul>
+
+  <h3>Customer Details</h3>
+  <input type="text" id="name" placeholder="Your Name">
+  <input type="text" id="phone" placeholder="Phone Number">
+
+  <button class="send-btn" onclick="sendOrder()">Send Order</button>
+</div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/9830486067">💬</a>
+
+<script>
+emailjs.init("YOUR_USER_ID"); // Replace
+
+const products = [
+  {name:"Product 1", price:100, img:"https://i.ibb.co/YF5Svmwd/IMG-4768"},
+  {name:"Product 2", price:120, img:"https://i.ibb.co/m53sHvpK/IMG-4769.jpg"},
+  {name:"Product 3", price:150, img:"https://i.ibb.co/tTxk2HnR/IMG-4770.jpg"},
+  {name:"Product 4", price:180, img:"https://i.ibb.co/7x80zTwK/IMG-4771.jpg"},
+  {name:"Product 5", price:200, img:"https://i.ibb.co/1tYZrFZf/IMG-4772.jpg"}
+];
+
+let cart = [];
+
+function displayProducts() {
+  const list = document.getElementById("productList");
+  products.forEach((p,i) => {
+    list.innerHTML += `
+      <div class="card">
+        <img src="${p.img}">
+        <h4>${p.name}</h4>
+        <p>₹${p.price}</p>
+        <button onclick="addToCart(${i})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+function addToCart(i) {
+  cart.push(products[i]);
+  document.getElementById("count").innerText = cart.length;
+  renderCart();
+}
+
+function renderCart() {
+  const items = document.getElementById("cartItems");
+  items.innerHTML = "";
+  cart.forEach(item => {
+    items.innerHTML += `<li>${item.name} - ₹${item.price}</li>`;
+  });
+}
+
+function toggleCart() {
+  document.getElementById("cartBox").classList.toggle("active");
+}
+
+function scrollToProducts() {
+  document.getElementById("products").scrollIntoView({behavior:'smooth'});
+}
+
+function sendOrder() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  let orderList = cart.map(i => i.name).join(", ");
+
+  let templateParams = {
+    customer_name: name,
+    phone: phone,
+    order: orderList
+  };
+
+  emailjs.send("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",templateParams)
+  .then(function(){
+    alert("Order Sent!");
+  });
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
